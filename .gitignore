@@ -1,3 +1,5 @@
 node_modules
 ~$*.pptx
 /solutions
+/html/*
+!/html/*.css

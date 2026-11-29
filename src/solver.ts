@@ -6,20 +6,23 @@ import { CornerHeights, getCornerHeights, isEqualSolution, Solution } from './so
 import * as fs from 'fs';
 import { normalizeShape, Shape } from './shapes';
 import { dataSets } from '../data';
+import { solutionsHtml } from './html';
 
 export function findAllSolutions() {
-    const folderPath = './solutions';
     mapObject(dataSets, (dataSet, setName: string) => {
         console.log(`${setName} dataset ...`);
         console.time(`${setName} dataset`);
-        findAllSolutionsForSet(folderPath + `/${setName}`, dataSet.triangles, dataSet.shapes);
+        findAllSolutionsForSet(setName, dataSet.triangles, dataSet.shapes);
         console.timeEnd(`${setName} dataset`);
         console.log('');
     });
 }
 
-function findAllSolutionsForSet(folderPath: string, triangles: Triangle[], shapes: { [shape: string]: Shape }) {
+function findAllSolutionsForSet(setName: string, triangles: Triangle[], shapes: { [shape: string]: Shape }) {
+    const folderPath = `./solutions/${setName}`;
+    const htmlFolderPath = `./html/${setName}`;
     fs.mkdirSync(folderPath, { recursive: true });
+    fs.mkdirSync(htmlFolderPath, { recursive: true });
     const normalizedShapes = mapObject(shapes, normalizeShape);
 
     mapObject(normalizedShapes, (shape, shapeName: string) => {
@@ -32,8 +35,12 @@ function findAllSolutionsForSet(folderPath: string, triangles: Triangle[], shape
         fs.rmSync(filePath, { force: true });
         fs.appendFileSync(filePath, JSON.stringify({ count: solutions.length, solutions }));
 
+        const htmlPath = `${htmlFolderPath}/${shapeName}.html`;
+        fs.rmSync(htmlPath, { force: true });
+        fs.appendFileSync(htmlPath, solutionsHtml(solutions));
+
         console.timeEnd(shapeName);
-        console.log(shapeName, solutions.length, filePath);
+        console.log(shapeName, solutions.length, filePath, htmlPath);
     });
 }
 

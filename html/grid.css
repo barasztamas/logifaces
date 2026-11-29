@@ -1,0 +1,72 @@
+.grid {
+    --w: 140px;
+    --h: calc(var(--w) * 0.866025);
+    --gap: 4px;
+
+    /* Exact perpendicular spacing on a triangular lattice */
+    --overlap: calc((var(--w) / -2) + (var(--gap)));
+    --v-shift: calc(var(--gap) * 0.288675); /* Vertical lattice offset between UP and DOWN */
+
+    display: inline-flex;
+    flex-direction: column;
+    gap: calc(var(--gap) + 2 * var(--v-shift));
+    padding-block: var(--v-shift);
+
+    .row {
+        display: flex;
+    }
+
+    .row .triangle + .triangle {
+        margin-left: var(--overlap);
+    }
+
+    .triangle {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        font-family: system-ui, sans-serif;
+        font-weight: 600;
+        color: #ffffff;
+        .num {
+            position: absolute;
+        }
+    }
+
+    .triangle.up {
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        transform: translateY(var(--v-shift));
+        background-color: black;
+        :nth-child(1 of .num) {
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        :nth-child(2 of .num) {
+            bottom: 10px;
+            right: 22px;
+        }
+        :nth-child(3 of .num) {
+            bottom: 10px;
+            left: 22px;
+        }
+    }
+
+    .triangle.down {
+        clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+        transform: translateY(calc(var(--v-shift) * -1));
+        background-color: crimson;
+        :nth-child(1 of .num) {
+            top: 10px;
+            right: 22px;
+        }
+        :nth-child(2 of .num) {
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        :nth-child(3 of .num) {
+            top: 10px;
+            left: 22px;
+        }
+    }
+}

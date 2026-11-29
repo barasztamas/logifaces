@@ -16,7 +16,9 @@ function rotateSolution(solution: Solution, rotateBy: ShapeRotation) {
     return rotateSolution(rotatedSolution, (rotateBy - 1) as ShapeRotation);
 }
 
-function normalizeSolution(solution: Solution): Solution {
+export function normalizeSolution(solution: Solution): Solution {
+    // This also normalizes for rendering
+    // DON'T change sort order (top->bottom, left->right)
     const minX = Math.min(...solution.map(({ place }) => place.x));
     const minY = Math.min(...solution.map(({ place }) => place.y));
     return solution
