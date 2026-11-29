@@ -25,12 +25,11 @@ const shapes: { [key: string]: Shape } = {
         { x: 1, y: 1, direction: DOWN },
         { x: 2, y: 1, direction: UP },
         { x: 2, y: 1, direction: DOWN },
-        { x: 1, y: 2, direction: UP },
+        { x: 2, y: 2, direction: UP },
         { x: 3, y: 1, direction: UP },
         { x: 3, y: 0, direction: DOWN },
     ],
     snake: [
-        { x: 0, y: 1, direction: DOWN },
         { x: 1, y: 1, direction: UP },
         { x: 1, y: 1, direction: DOWN },
         { x: 2, y: 1, direction: UP },
@@ -94,7 +93,7 @@ const shapes: { [key: string]: Shape } = {
         { x: 1, y: 2, direction: UP },
         { x: 1, y: 2, direction: DOWN },
         { x: 2, y: 2, direction: UP },
-        { x: 2, y: 1, direction: DOWN },
+        { x: 3, y: 2, direction: DOWN },
     ],
     butterfly: [
         { x: 1, y: 0, direction: UP },
