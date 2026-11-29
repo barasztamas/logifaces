@@ -3,10 +3,8 @@
         "start": "npx tsx ./src"
     },
     "devDependencies": {
+        "@types/node": "^26.6.11",
         "tsx": "^4.19.3"
     },
-    "type": "module",
-    "dependencies": {
-        "@types/node": "^22.15.30"
-    }
+    "type": "module"
 }
