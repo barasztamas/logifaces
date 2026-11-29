@@ -29,7 +29,7 @@ function normalizeSolution(solution: Solution): Solution {
             },
         }))
         .sort(({ place: a }, { place: b }) => {
-            return a.y - b.y || a.x - b.x || b.direction.localeCompare(a.direction);
+            return b.y - a.y || a.x - b.x || b.direction.localeCompare(a.direction);
         });
 }
 
